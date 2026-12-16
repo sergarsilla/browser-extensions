@@ -1,0 +1,44 @@
+{
+  "addons": {
+    "{05838981-4727-425b-8e53-f562d9457846}": {
+      "updates": [
+        {
+          "version": "1.0.1",
+          "update_link": "https://github.com/sergarsilla/browser-extensions/releases/download/json-viewer-v1.0.1/json-viewer-1.0.1.xpi"
+        }
+      ]
+    },
+    "{4833e51d-600a-4611-8b66-83265e402903}": {
+      "updates": [
+        {
+          "version": "2.0.1",
+          "update_link": "https://github.com/sergarsilla/browser-extensions/releases/download/proxy-toggle-v2.0.1/proxy-toggle-2.0.1.xpi"
+        }
+      ]
+    },
+    "{bebf8ec6-9d6a-485c-9836-e6ad37a81aed}": {
+      "updates": [
+        {
+          "version": "2.1.0",
+          "update_link": "https://github.com/sergarsilla/browser-extensions/releases/download/site-info-v2.1.0/site-info-2.1.0.xpi"
+        }
+      ]
+    },
+    "{0052f3c7-9019-48fe-b384-86d74a94fff9}": {
+      "updates": [
+        {
+          "version": "1.0.0",
+          "update_link": "https://github.com/sergarsilla/browser-extensions/releases/download/volume-boost-v1.0.0/volume-boost-1.0.0.xpi"
+        }
+      ]
+    },
+    "{5d0559dc-fb62-4b06-a770-dd897dbb03eb}": {
+      "updates": [
+        {
+          "version": "1.0.0",
+          "update_link": "https://github.com/sergarsilla/browser-extensions/releases/download/youtube-tweaks-v1.0.0/youtube-tweaks-1.0.0.xpi"
+        }
+      ]
+    }
+  }
+}

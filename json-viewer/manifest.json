@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "JSON Viewer (on demand)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Formats the JSON shown in the current tab when you click the toolbar button. Nothing is injected into pages until then.",
   "icons": {
     "16": "icons/icon-16.png",

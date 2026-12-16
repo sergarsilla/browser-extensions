@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; padding: 12px; width: 230px; font: 13px system-ui, sans-serif; }
+    @media (prefers-color-scheme: dark) { body { background: #1e1e22; color: #e6e6e6; } }
+    .top { display: flex; justify-content: space-between; align-items: baseline; }
+    #value { font: 600 20px ui-monospace, monospace; }
+    input[type=range] { width: 100%; margin: 10px 0 6px; accent-color: #16a34a; }
+    .presets { display: flex; gap: 4px; }
+    .presets button { flex: 1; padding: 3px 0; font: 12px system-ui, sans-serif; cursor: pointer; }
+    #status { color: #cf222e; font-size: 12px; margin: 8px 0 0; }
+    #status:empty { display: none; }
+  </style>
+</head>
+<body>
+  <div class="top"><span>Volume</span><span id="value">100%</span></div>
+  <input id="gain" type="range" min="100" max="600" step="25" value="100">
+  <div class="presets">
+    <button type="button" data-gain="100">1×</button>
+    <button type="button" data-gain="200">2×</button>
+    <button type="button" data-gain="300">3×</button>
+    <button type="button" data-gain="500">5×</button>
+  </div>
+  <p id="status"></p>
+  <script src="popup.js"></script>
+</body>
+</html>

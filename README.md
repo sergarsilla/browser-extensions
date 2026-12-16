@@ -8,6 +8,8 @@ Extensiones propias para Firefox (≥ 128) y Chromium/Brave con el mismo código
 | **Site Info** (icono azul, globo) | Flagfox, Wappalyzer, IP Whois, Shodan | Bandera del servidor en la barra de direcciones (o icono de CDN). Al pulsar: IP, red y titular, tecnologías con versión, cabeceras de seguridad, TLS, cookies, recon | Un evento por navegación de página, sin red. El análisis solo al abrir el panel |
 | **Proxy Toggle** (icono morado, flechas) | FoxyProxy | Perfiles HTTP/SOCKS4/SOCKS5 con color, lista de exclusiones, importación de FoxyProxy, comprobación de IP de salida, `Alt+Shift+P` | Cero: fija el ajuste de proxy del navegador, sin escuchar peticiones |
 | **JSON Viewer** (icono amarillo `{}`) | JSONView | Formatea el JSON crudo de la pestaña al pulsar o con `Alt+Shift+J` | Cero |
+| **YouTube Tweaks** (icono rojo, play) | — | Títulos, miniaturas y audio originales (deshace traducciones y doblajes automáticos), subtítulos en tus idiomas, canales abren en Vídeos, modo oscuro, sin modo ambiente, botones de cine/miniplayer ni Shorts | Solo en youtube.com |
+| **Volume Boost** (icono verde, altavoz) | — | Sube el volumen de la pestaña hasta ×6 | Cero hasta que mueves el deslizador |
 
 ## Site Info
 
@@ -35,9 +37,12 @@ Extensiones propias para Firefox (≥ 128) y Chromium/Brave con el mismo código
   - Captura TLS sí/no.
   - Consultas online sí/no. Envían la IP a rdap.org e ipinfo.io solo al abrir el panel.
   - Revocar el acceso a todos los sitios la silencia por completo.
-- **No cubierto:** las huellas de Wappalyzer de tipo `dns` (registros TXT/MX),
-  `scripts` externos (descargar y leer cada JS) y `probe` (peticiones activas).
-  Por eso puede detectar algo menos que Wappalyzer en algunas webs.
+- **Detección ampliada** (dos ajustes, activos por defecto, solo al abrir Tech/Recon):
+  - registros DNS TXT/MX/NS/SOA/CNAME por DoH de Cloudflare: proveedores de
+    correo, DNS y SaaS verificados.
+  - contenido de hasta 25 JS externos, `robots.txt` y las rutas de prueba de
+    las huellas.
+  - Con eso cubre todos los tipos de huella de Wappalyzer.
 - Las cabeceras y el TLS se capturan al navegar: en una pestaña abierta antes
   de instalar la extensión, recarga.
 
@@ -51,35 +56,41 @@ permitirla en ventanas privadas (lo exige la API de proxy).
 **No hace** reglas por patrón/URL ni proxies con usuario y contraseña. Las dos
 cosas necesitan un listener por petición, justo lo que hace pesado a FoxyProxy.
 
-## Instalación
+## Publicación y actualizaciones (automático)
 
-### Firefox (permanente: requiere firma)
+GitHub Actions (`.github/workflows/release.yml`) firma en AMO (canal
+*unlisted*: firmado, no publicado) y publica cada `.xpi` como release:
 
-Firefox estable solo instala para siempre extensiones firmadas por Mozilla.
-El canal *unlisted* las firma sin publicarlas.
+- **Push a `main`:** publica toda extensión cuya `version` no tenga ya su
+  release `<ext>-v<version>`. Para sacar una versión nueva, sube `version`
+  en su `manifest.json`.
+- **Día 2 de cada mes:** regenera las huellas y la base geo/CDN
+  (`tools/update-data.py`), sube la versión de Site Info y la publica.
+- **Firefox** consulta `updates.json` (en la rama por defecto) y se
+  actualiza solo. Para eso el repo tiene que ser **público**: Firefox no
+  puede leer un repo privado.
 
-1. Credenciales (una vez): <https://addons.mozilla.org/developers/addon/api/key/>.
-2. `export WEB_EXT_API_KEY='user:…' WEB_EXT_API_SECRET='…'`
-3. `./sign-firefox.sh site-info proxy-toggle json-viewer` → `.xpi` firmados en `dist/`.
-4. Firefox → `about:addons` → engranaje → *Install Add-on From File…* → cada `.xpi`.
+Secretos del repo: `AMO_API_KEY` y `AMO_API_SECRET`
+(<https://addons.mozilla.org/developers/addon/api/key/>).
 
-Para cambiar una extensión ya firmada, sube `version` en su `manifest.json`
-y vuelve a firmar.
+### Instalar en Firefox
 
-Prueba rápida sin firmar (se borra al cerrar Firefox): `about:debugging` →
+Desde la página de Releases del repo, abre en Firefox cada `.xpi` y acepta.
+Solo una vez por máquina: las siguientes versiones llegan solas.
+
+Prueba local sin firmar (se borra al cerrar Firefox): `about:debugging` →
 *This Firefox* → *Load Temporary Add-on…* → `manifest.json` de la extensión.
 
 ### Brave / Chromium
 
 `brave://extensions` → *Developer mode* → *Load unpacked* → carpeta de la
-extensión. Tras un `git pull`, pulsa el botón de recargar de la tarjeta.
-Chromium avisa de claves que no conoce (`browser_specific_settings`,
+extensión. Chromium avisa de claves que no conoce (`browser_specific_settings`,
 `page_action`, `dns`, `webRequestBlocking`): son las de Firefox y las ignora.
 
-## Mantenimiento
+## Mantenimiento manual (opcional)
 
-- `tools/update-data.py`: regenera huellas, base geo/CDN y banderas. Una
-  vez al mes; después, subir `version` de Site Info y volver a firmar.
+- `tools/update-data.py`: regenera huellas, base geo/CDN y banderas (con
+  banderas necesita `rsvg-convert` y `magick`).
 - `make-icons.sh`: renderiza los iconos SVG a PNG.
 
 ## Licencia

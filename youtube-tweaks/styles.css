@@ -1,0 +1,27 @@
+/* Every rule is gated by a data-ytt-* switch that content.js sets on <html>. */
+
+html[data-ytt-hideambient] #cinematics,
+html[data-ytt-hideambient] #cinematic-container {
+  display: none !important;
+}
+
+html[data-ytt-hideplayersizebuttons] .ytp-size-button,
+html[data-ytt-hideplayersizebuttons] .ytp-miniplayer-button {
+  display: none !important;
+}
+
+html[data-ytt-hideshorts] ytd-rich-shelf-renderer[is-shorts],
+html[data-ytt-hideshorts] ytd-reel-shelf-renderer,
+html[data-ytt-hideshorts] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[data-ytt-hideshorts] grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+html[data-ytt-hideshorts] ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-ytt-hideshorts] ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html[data-ytt-hideshorts] yt-tab-shape[tab-title="Shorts"],
+html[data-ytt-hideshorts] ytd-video-renderer:has(a[href^="/shorts/"]) {
+  display: none !important;
+}
+
+html[data-ytt-hidechips] ytd-feed-filter-chip-bar-renderer,
+html[data-ytt-hidechips] #chips-wrapper {
+  display: none !important;
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>YouTube Tweaks</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 14px/1.5 system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; }
+    label { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; }
+    small { display: block; color: #6e7781; }
+    input[type=text] { font: 13px ui-monospace, monospace; padding: 3px 6px; width: 120px; }
+    h2 { margin-top: 24px; font-size: 15px; }
+    #saved { color: #1a7f37; }
+  </style>
+</head>
+<body>
+  <h1>YouTube Tweaks</h1>
+  <h2>Language</h2>
+  <label><input type="checkbox" id="originalTitles"><span>Original titles<small>Undo auto-translated titles (looks each one up once through YouTube's own oEmbed endpoint, cached per session).</small></span></label>
+  <label><input type="checkbox" id="originalThumbnails"><span>Original thumbnails<small>Replace language-specific thumbnails with the default one.</small></span></label>
+  <label><input type="checkbox" id="originalAudio"><span>Original audio track<small>Switch auto-dubbed / translated audio back to the original language.</small></span></label>
+  <label><input type="text" id="subtitleLanguages" spellcheck="false"><span>Subtitle languages<small>Comma-separated, in order. When captions are on in another language, switch to the first one available.</small></span></label>
+  <h2>Layout</h2>
+  <label><input type="checkbox" id="channelVideos"><span>Open channels on their Videos tab</span></label>
+  <label><input type="checkbox" id="forceDark"><span>Force dark theme</span></label>
+  <label><input type="checkbox" id="hideAmbient"><span>Hide ambient mode glow</span></label>
+  <label><input type="checkbox" id="hidePlayerSizeButtons"><span>Hide theater and miniplayer buttons</span></label>
+  <label><input type="checkbox" id="hideShorts"><span>Hide Shorts</span></label>
+  <label><input type="checkbox" id="hideChips"><span>Hide category chips on Home</span></label>
+  <p id="saved"></p>
+  <script src="settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

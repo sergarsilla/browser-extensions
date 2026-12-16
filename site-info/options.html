@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Site Info settings</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 14px/1.5 system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; }
+    label { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; }
+    small { display: block; color: #6e7781; }
+    .permission { margin-top: 24px; padding: 12px; border: 1px solid #8884; border-radius: 6px; }
+    button { font: inherit; padding: 4px 12px; cursor: pointer; }
+    #saved { color: #1a7f37; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Site Info</h1>
+  <label><input type="checkbox" id="flag">
+    <span>Always-on flag and header capture
+      <small>One lightweight event per page navigation (never per resource). The flag comes from the bundled offline database: no network requests. Also records the response headers used by the Security and Tech tabs.</small></span></label>
+  <label><input type="checkbox" id="tls">
+    <span>Capture TLS / certificate details (Firefox)
+      <small>Reads the certificate of each top-level page during the navigation.</small></span></label>
+  <label><input type="checkbox" id="online">
+    <span>Online lookups when the popup opens
+      <small>Sends the site's IP to rdap.org (registry data) and ipinfo.io (location, AS). Off = fully offline.</small></span></label>
+  <div class="permission">
+    <strong>Access to all sites:</strong> <span id="permission-state">…</span>
+    <small>Needed for the always-on flag. Revoking it silences the extension completely until you open the popup.</small>
+    <p><button id="grant" type="button">Grant</button> <button id="revoke" type="button">Revoke</button><span id="saved"></span></p>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

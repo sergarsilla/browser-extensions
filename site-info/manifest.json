@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "Site Info",
+  "version": "2.0.0",
+  "description": "Server flag in the address bar (offline, CDN-aware) plus an on-demand panel: IP and network owner, technologies with versions, security headers, TLS and recon shortcuts.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Site info (Alt+Shift+I)",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "page_action": {
+    "default_title": "Site info",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/state/unknown-16.png",
+      "32": "icons/state/unknown-32.png"
+    },
+    "show_matches": ["http://*/*", "https://*/*"]
+  },
+  "background": {
+    "scripts": ["background.js"],
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+I" }
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "webNavigation",
+    "dns"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{bebf8ec6-9d6a-485c-9836-e6ad37a81aed}",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["browsingActivity"]
+      }
+    }
+  }
+}

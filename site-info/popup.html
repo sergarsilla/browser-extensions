@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img id="flag" class="flag" alt="" src="icons/state/unknown-32.png">
+    <div class="who">
+      <div id="host" class="host"></div>
+      <div id="subtitle" class="subtitle"></div>
+    </div>
+    <button id="settings" class="icon-button" type="button" title="Settings">⚙</button>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button type="button" data-tab="overview" class="active">Overview</button>
+    <button type="button" data-tab="tech">Tech</button>
+    <button type="button" data-tab="security">Security</button>
+    <button type="button" data-tab="recon">Recon</button>
+  </nav>
+  <main>
+    <section id="overview" class="panel active"></section>
+    <section id="tech" class="panel"></section>
+    <section id="security" class="panel"></section>
+    <section id="recon" class="panel"></section>
+  </main>
+  <footer>Geo: <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">DB-IP</a> (CC BY 4.0) · Fingerprints: <a href="https://github.com/enthec/webappanalyzer" target="_blank" rel="noopener noreferrer">webappanalyzer</a></footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

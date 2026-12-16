@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Proxy Toggle — proxies</title>
+  <style>
+    :root { color-scheme: light dark; --line: #8884; --muted: #6e7781; }
+    body { font: 14px/1.5 system-ui, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; }
+    .proxy { display: grid; grid-template-columns: 28px 1.4fr 1fr 1.4fr 80px auto auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .proxy input[type=color] { width: 28px; height: 28px; padding: 0; border: 0; background: none; }
+    input, select, textarea, button { font: inherit; }
+    input[type=text], input[type=number], select, textarea { padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: inherit; min-width: 0; }
+    textarea { width: 100%; min-height: 60px; font-family: ui-monospace, monospace; font-size: 13px; }
+    .dns { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+    button { padding: 4px 12px; cursor: pointer; }
+    .delete { color: #cf222e; }
+    #status { min-height: 1.5em; }
+    #status.error { color: #cf222e; }
+    small { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <h1>Proxies</h1>
+  <div class="proxy header"><span></span><small>Title</small><small>Type</small><small>Host</small><small>Port</small><span></span><span></span></div>
+  <div id="proxies"></div>
+  <div class="toolbar">
+    <button id="add" type="button">+ Add proxy</button>
+    <button id="save" type="button"><strong>Save</strong></button>
+  </div>
+  <h2>Do not proxy</h2>
+  <textarea id="bypass" spellcheck="false"></textarea>
+  <small>Hosts, domains (<code>.example.com</code>) or CIDR ranges, comma or newline separated.</small>
+  <h2>Import / export</h2>
+  <div class="toolbar">
+    <label><button id="import-foxy" type="button">Import FoxyProxy export…</button><input id="foxy-file" type="file" accept=".json,application/json" hidden></label>
+    <button id="export" type="button">Export</button>
+    <label><button id="import-own" type="button">Import backup…</button><input id="own-file" type="file" accept=".json,application/json" hidden></label>
+  </div>
+  <p id="status"></p>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

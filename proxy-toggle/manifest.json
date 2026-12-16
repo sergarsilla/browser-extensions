@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Proxy Toggle",
+  "version": "2.0.0",
+  "description": "FoxyProxy-style switcher for HTTP and SOCKS proxies with colours, bypass list and FoxyProxy import. Uses the browser proxy setting directly: no per-request listener.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Proxy: off",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "commands": {
+    "toggle-proxy": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Turn the proxy on or off"
+    }
+  },
+  "permissions": [
+    "proxy",
+    "storage"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{4833e51d-600a-4611-8b66-83265e402903}",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

@@ -59,7 +59,7 @@ CDN_ASNS = {
 TECH_FIELDS = (
     "cats", "website", "cpe", "implies", "requires", "requiresCategory", "excludes",
     "url", "html", "text", "css", "scriptSrc", "scripts", "meta", "headers",
-    "cookies", "js", "dom", "xhr",
+    "cookies", "js", "dom", "xhr", "dns", "certIssuer", "robots", "probe",
 )
 
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) site-info-data-builder"

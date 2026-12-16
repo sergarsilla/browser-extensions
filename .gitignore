@@ -1,3 +1,5 @@
 web-ext-artifacts/
 .web-extension-id
 __pycache__/
+dist/
+.amo-upload-uuid

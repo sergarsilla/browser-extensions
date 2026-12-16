@@ -6,6 +6,7 @@ import { checkCookies, checkHeaders, checkTls, headerMap } from './security.js';
 import { getSettings } from './settings.js';
 import { analyze, compile, pageQueries } from './tech/engine.js';
 import { collectPage } from './tech/collect.js';
+import { dnsRecords, fetchRobots, fetchScripts, robotsDisallows, runProbes } from './tech/extras.js';
 
 const api = globalThis.browser ?? globalThis.chrome;
 const $ = (id) => document.getElementById(id);
@@ -191,6 +192,24 @@ function collect() {
   return collected;
 }
 
+// Network-backed detection inputs, shared by the Tech and Recon tabs.
+let extrasPromise;
+function extras(page) {
+  extrasPromise ??= (async () => {
+    const { dnsLookups, fetchResources } = context.settings;
+    const origin = context.url.origin;
+    const queries = pageQueries(compiledTechs.compiled);
+    const [dns, scripts, robots, probe] = await Promise.all([
+      dnsLookups ? dnsRecords(context.host) : null,
+      fetchResources ? fetchScripts(page.signals.scriptSrc) : [],
+      fetchResources ? fetchRobots(origin) : '',
+      fetchResources ? runProbes(origin, queries.probes) : {},
+    ]);
+    return { dns, scripts, robots, probe };
+  })();
+  return extrasPromise;
+}
+
 function headerSignals() {
   const map = headerMap(context.record?.headers);
   const cookies = {};
@@ -214,15 +233,29 @@ async function renderTech() {
     status.textContent = `Cannot analyse this page: ${err.message}`;
     return;
   }
+  status.textContent = 'Fetching DNS / scripts…';
+  const extra = await extras(page);
   const fromHeaders = headerSignals();
   const signals = {
     ...page.signals,
+    scripts: [page.signals.scripts, ...extra.scripts],
+    robots: extra.robots,
+    probe: extra.probe,
+    dns: extra.dns ?? {},
+    certIssuer: context.tls?.issuer ?? '',
     headers: fromHeaders.headers,
     cookies: { ...fromHeaders.cookies, ...page.signals.cookies },
   };
   const started = performance.now();
   const results = analyze(compiledTechs.compiled, signals, compiledTechs.categories);
+  const sources = [
+    extra.dns && 'DNS',
+    extra.scripts.length && `${extra.scripts.length} scripts`,
+    extra.robots && 'robots.txt',
+    Object.keys(extra.probe).length && 'probes',
+  ].filter(Boolean);
   status.textContent = `${results.length} technologies · ${Math.round(performance.now() - started)} ms`
+    + (sources.length ? ` · +${sources.join(', ')}` : '')
     + (context.record ? '' : ' · reload the page to include response headers');
 
   let currentCategory;
@@ -310,6 +343,16 @@ async function renderRecon() {
   if (recon.forms.length) {
     heading(panel, `Forms (${recon.forms.length})`);
     list(panel, recon.forms.map((f) => `${f.method} ${f.action}${f.password ? '  [password]' : ''}${f.hidden.length ? `  hidden: ${f.hidden.join(', ')}` : ''}`));
+  }
+  const { robots } = await extras(page);
+  const disallowed = robots ? robotsDisallows(robots) : [];
+  if (disallowed.length) {
+    heading(panel, `robots.txt Disallow (${disallowed.length})`);
+    list(panel, disallowed.map((path) => {
+      const li = el('li');
+      li.append(link(path, new URL(path, context.url.origin).href));
+      return li;
+    }));
   }
   if (recon.sourceMaps.length) {
     heading(panel, 'Source maps');

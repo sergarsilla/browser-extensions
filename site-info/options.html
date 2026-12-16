@@ -24,6 +24,12 @@
   <label><input type="checkbox" id="online">
     <span>Online lookups when the popup opens
       <small>Sends the site's IP to rdap.org (registry data) and ipinfo.io (location, AS). Off = fully offline.</small></span></label>
+  <label><input type="checkbox" id="dnsLookups">
+    <span>Tech: DNS fingerprints
+      <small>Queries TXT, MX, NS, SOA and CNAME records of the site through Cloudflare DNS-over-HTTPS when the Tech tab opens (detects mail, verification and DNS providers).</small></span></label>
+  <label><input type="checkbox" id="fetchResources">
+    <span>Tech: fetch scripts, robots.txt and probe paths
+      <small>Re-reads up to 25 external scripts (usually from cache), robots.txt and 4 well-known fingerprint paths from the site when the Tech or Recon tab opens.</small></span></label>
   <div class="permission">
     <strong>Access to all sites:</strong> <span id="permission-state">…</span>
     <small>Needed for the always-on flag. Revoking it silences the extension completely until you open the popup.</small>

@@ -2,8 +2,10 @@
 // Pure functions: the popup feeds it signals collected from the page and the
 // stored response headers. See https://github.com/enthec/webappanalyzer.
 
-const PATTERN_TYPES_STRING = ['url', 'html', 'text', 'css', 'scriptSrc', 'scripts', 'xhr'];
-const PATTERN_TYPES_KEYED = ['headers', 'cookies', 'meta', 'js'];
+const PATTERN_TYPES_STRING = ['url', 'html', 'text', 'css', 'scriptSrc', 'scripts', 'xhr', 'certIssuer', 'robots'];
+const PATTERN_TYPES_KEYED = ['headers', 'cookies', 'meta', 'js', 'dns', 'probe'];
+// JS globals and probe paths are case-sensitive; the rest are matched lower-cased.
+const CASE_SENSITIVE_KEYS = new Set(['js', 'probe']);
 const MAX_CONFIDENCE = 100;
 
 const toArray = (value) => (value === undefined ? [] : Array.isArray(value) ? value : [value]);
@@ -46,7 +48,7 @@ function compileTech(name, tech) {
   for (const type of PATTERN_TYPES_KEYED) {
     if (!tech[type]) continue;
     compiled[type] = Object.entries(tech[type]).map(([key, value]) => ({
-      key: type === 'js' ? key : key.toLowerCase(),
+      key: CASE_SENSITIVE_KEYS.has(type) ? key : key.toLowerCase(),
       patterns: toArray(value).map(parsePattern),
     }));
   }
@@ -91,7 +93,10 @@ export function pageQueries(compiled) {
       dom.set(spec.selector, entry);
     }
   }
+  const probes = new Set();
+  for (const tech of compiled) for (const { key } of tech.probe ?? []) probes.add(key);
   return {
+    probes: [...probes],
     js: [...js],
     dom: [...dom.values()].map((d) => ({ ...d, attributes: [...d.attributes], properties: [...d.properties] })),
   };
@@ -140,7 +145,8 @@ function compareVersions(a, b) {
 
 /**
  * @param compiled  output of compile()
- * @param signals   { url, html, text, css, scriptSrc[], scripts, xhr[], headers{}, cookies{}, meta{}, js{}, dom{} }
+ * @param signals   { url, html, text, css, scriptSrc[], scripts, xhr[], certIssuer, robots,
+ *                    headers{}, cookies{}, meta{}, js{}, dom{}, dns{txt:[]...}, probe{path: body} }
  * @param categories id -> name
  * @returns [{ name, version, confidence, categories[], website, cpe }]
  */

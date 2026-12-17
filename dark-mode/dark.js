@@ -1,6 +1,8 @@
 /* global DarkModeRules */
-// Decides once per page whether to darken it, then goes idle: no observers,
-// no timers. Sites that are already dark (natively or via prefers-color-scheme)
+// Decides per page whether to darken it. Afterwards it only watches the
+// attributes of <html> and <body>, where sites switch themes, so a theme
+// applied late (account setting, another extension) is not inverted back to
+// white. Sites that are already dark (natively or via prefers-color-scheme)
 // are detected and left alone. The verdict per host is cached so known light
 // sites are darkened before first paint on the next visit.
 (() => {
@@ -11,6 +13,7 @@
   const ATTR = 'data-dark-mode';
   const MEDIA_ATTR = 'data-dark-mode-media';
   let applied = false;
+  let marked = false;
 
   const set = (on) => {
     applied = on;
@@ -95,13 +98,28 @@
     // getComputedStyle reports the page's own colours, unaffected by the filter.
     const check = () => {
       const needsDark = !looksDark();
-      set(needsDark);
+      const changed = needsDark !== applied;
+      if (changed) set(needsDark);
       remember(needsDark ? 'light' : 'dark');
-      if (needsDark) requestIdleCallback(markBackgroundImages);
+      if (needsDark && (changed || !marked)) {
+        marked = true;
+        requestIdleCallback(markBackgroundImages);
+      }
+    };
+    let pending = 0;
+    const recheck = () => {
+      clearTimeout(pending);
+      pending = setTimeout(check, 300);
     };
     whenReady(() => {
       check();
       addEventListener('load', () => setTimeout(check, 500), { once: true });
+      // Our own attribute is excluded so applying the filter cannot re-trigger.
+      const watch = new MutationObserver((mutations) => {
+        if (mutations.some((m) => m.attributeName !== ATTR && m.attributeName !== MEDIA_ATTR)) recheck();
+      });
+      watch.observe(root, { attributes: true });
+      if (document.body) watch.observe(document.body, { attributes: true });
     });
   }
 

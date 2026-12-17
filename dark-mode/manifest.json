@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Dark Mode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Darkens light websites and leaves sites that already have a dark theme alone. Per-site exceptions. One check per page, then idle.",
   "icons": {
     "16": "icons/icon-16.png",
@@ -19,14 +19,24 @@
   },
   "commands": {
     "_execute_action": {
-      "suggested_key": { "default": "Alt+Shift+D" }
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      }
     }
   },
   "content_scripts": [
     {
-      "matches": ["http://*/*", "https://*/*"],
-      "js": ["rules.js", "dark.js"],
-      "css": ["dark.css"],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "rules.js",
+        "dark.js"
+      ],
+      "css": [
+        "dark.css"
+      ],
       "run_at": "document_start"
     }
   ],
@@ -34,13 +44,17 @@
     "page": "options.html",
     "open_in_tab": true
   },
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "browser_specific_settings": {
     "gecko": {
       "id": "{5075c2ef-93a0-4148-83c9-7c14468cecfb}",
       "strict_min_version": "128.0",
       "data_collection_permissions": {
-        "required": ["none"]
+        "required": [
+          "none"
+        ]
       }
     }
   }

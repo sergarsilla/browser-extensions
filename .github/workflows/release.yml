@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main # a queued run must see the latest main, not its trigger commit
 
       - uses: actions/setup-node@v7
         with:
@@ -46,15 +48,19 @@ jobs:
 
       - name: Commit data and updates.json
         if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/release.py rebuild-updates
           git add site-info updates.json
           if git diff --cached --quiet; then
             echo "nothing to commit"
-          else
-            git commit -m "Publish extension updates"
-            # main may have moved while signing (it takes minutes); replay on top.
-            git pull --rebase origin main
-            git push
+            exit 0
           fi
+          git commit -m "Publish extension updates"
+          # main may have moved while signing; our updates.json is rebuilt from
+          # the releases, so it wins any conflict.
+          git pull --rebase -X theirs origin main
+          git push

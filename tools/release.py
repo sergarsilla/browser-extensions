@@ -2,6 +2,7 @@
 """CI helper: sign unreleased extension versions and publish them for Firefox auto-update.
 
   release.py bump-if-changed <ext>   bump the patch version if <ext>/ has uncommitted changes
+  release.py rebuild-updates         regenerate updates.json from the GitHub releases
   release.py publish                 for every <ext>/manifest.json whose version has no
                                      "<ext>-v<version>" release yet: inject update_url,
                                      sign on AMO (unlisted), create the GitHub release with
@@ -113,11 +114,36 @@ def publish() -> None:
         sys.exit(f"failed: {', '.join(failures)}")
 
 
+def rebuild_updates() -> None:
+    """Regenerate updates.json from the GitHub releases, the source of truth."""
+    repo = os.environ["GITHUB_REPOSITORY"]
+    ids = {ext.name: json.loads((ext / "manifest.json").read_text())["browser_specific_settings"]["gecko"]["id"]
+           for ext in extensions()}
+    tags = json.loads(run("gh", "release", "list", "--limit", "1000", "--json", "tagName",
+                          cwd=ROOT, capture_output=True).stdout)
+    versions: dict[str, list[str]] = {}
+    for tag in (t["tagName"] for t in tags):
+        name, _, version = tag.rpartition("-v")
+        if name in ids:
+            versions.setdefault(name, []).append(version)
+    addons = {}
+    for name, found in sorted(versions.items()):
+        found.sort(key=lambda v: tuple(int(p) for p in v.split(".")))
+        addons[ids[name]] = {"updates": [
+            {"version": v, "update_link": f"https://github.com/{repo}/releases/download/{name}-v{v}/{name}-{v}.xpi"}
+            for v in found[-KEEP_VERSIONS:]
+        ]}
+    UPDATES.write_text(json.dumps({"addons": addons}, indent=2) + "\n")
+    print(f"updates.json: {', '.join(f'{n} {v[-1]}' for n, v in sorted(versions.items()))}")
+
+
 def main() -> None:
     if len(sys.argv) == 3 and sys.argv[1] == "bump-if-changed":
         bump_if_changed(sys.argv[2])
     elif len(sys.argv) == 2 and sys.argv[1] == "publish":
         publish()
+    elif len(sys.argv) == 2 and sys.argv[1] == "rebuild-updates":
+        rebuild_updates()
     else:
         sys.exit(__doc__)
 

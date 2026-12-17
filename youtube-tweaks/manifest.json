@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YouTube Tweaks",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Original titles, thumbnails and audio instead of YouTube's translations, preferred subtitle languages, channels open on Videos, dark theme and less clutter. Runs only on youtube.com.",
   "icons": {
     "16": "icons/icon-16.png",
@@ -11,14 +11,25 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://www.youtube.com/*"],
-      "js": ["settings.js", "content.js"],
-      "css": ["styles.css"],
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "settings.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["https://www.youtube.com/*"],
-      "js": ["page.js"],
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "page.js"
+      ],
       "run_at": "document_idle",
       "world": "MAIN"
     }
@@ -27,13 +38,17 @@
     "page": "options.html",
     "open_in_tab": true
   },
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "browser_specific_settings": {
     "gecko": {
       "id": "{5d0559dc-fb62-4b06-a770-dd897dbb03eb}",
       "strict_min_version": "128.0",
       "data_collection_permissions": {
-        "required": ["none"]
+        "required": [
+          "none"
+        ]
       }
     }
   }

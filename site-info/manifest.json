@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Site Info",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Server flag in the address bar (offline, CDN-aware) plus an on-demand panel: IP and network owner, technologies with versions, security headers, TLS and recon shortcuts.",
   "icons": {
     "16": "icons/icon-16.png",

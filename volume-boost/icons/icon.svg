@@ -1,8 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#16a34a"/>
-  <path d="M26 52h18l24-20v64L44 76H26z" fill="#fff"/>
-  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round">
-    <path d="M82 48a22 22 0 0 1 0 32"/>
-    <path d="M94 36a38 38 0 0 1 0 56"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="none" stroke="url(#gloss)" stroke-width="4"/>
+  <path d="M20 52h16l22-18v60L36 76H20z" fill="#fff"/>
+  <g fill="#fff">
+    <rect x="70" y="70" width="10" height="20" rx="5"/>
+    <rect x="86" y="54" width="10" height="36" rx="5"/>
+    <rect x="102" y="36" width="10" height="54" rx="5"/>
   </g>
+  <path d="M100 22l7-8 7 8" fill="none" stroke="#fde047" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

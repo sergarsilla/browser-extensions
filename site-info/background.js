@@ -146,6 +146,12 @@ const navigationFilter = { url: [{ schemes: ['http', 'https'] }] };
 api.webNavigation.onCommitted.addListener(repaint, navigationFilter);
 api.webNavigation.onDOMContentLoaded.addListener(repaint, navigationFilter);
 
+// Firefox installs MV3 add-ons without host access and marks the toolbar
+// button with a dot until it is granted; send the user to the one-click grant.
+api.runtime.onInstalled.addListener(async () => {
+  if (!(await api.permissions.contains({ origins: ['<all_urls>'] }))) api.runtime.openOptionsPage();
+});
+
 api.tabs.onRemoved.addListener((tabId) => {
   latest.delete(tabId);
   return api.storage.session.remove([tabKey(tabId), tlsKey(tabId)]);

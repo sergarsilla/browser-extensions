@@ -53,5 +53,7 @@ jobs:
             echo "nothing to commit"
           else
             git commit -m "Publish extension updates"
+            # main may have moved while signing (it takes minutes); replay on top.
+            git pull --rebase origin main
             git push
           fi

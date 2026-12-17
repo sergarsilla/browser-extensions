@@ -11,6 +11,7 @@ cost nothing while you are not using it.
 | **JSON Viewer** | JSONView | Formats raw JSON in the current tab on click or `Alt+Shift+J` | None |
 | **YouTube Tweaks** | — | Original titles, thumbnails and audio instead of auto-translations and dubs, preferred subtitle languages, channels open on Videos, dark theme, no ambient mode, theater/miniplayer buttons or Shorts | Runs on youtube.com only |
 | **Volume Boost** | — | Amplifies the current tab up to 6× | None until used |
+| **Dark Mode** | Dark Reader | Darkens light sites, leaves natively dark ones alone, per-site Auto/Always/Never rules, `Alt+Shift+D` | One colour check per page load, then idle |
 
 ## Site Info
 
@@ -38,6 +39,16 @@ cost nothing while you are not using it.
   (rdap.org, ipinfo.io), DNS fingerprints (Cloudflare DoH), fetching
   scripts/robots/probes. Revoking the all-sites permission silences the
   extension completely.
+
+## Dark Mode
+
+On each page load it samples the page's own background and text colours; if
+the page is already dark (natively or through `prefers-color-scheme`) it does
+nothing. Light pages are inverted with a single GPU filter on the root and
+images, video and background pictures are inverted back, so they keep their
+real colours. The verdict per site is cached so known light sites are dark
+before the first paint. Rules per domain (also covering subdomains) are set
+from the toolbar button or the options page.
 
 ## Proxy Toggle
 

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dark Mode — exceptions</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 14px/1.5 system-ui, sans-serif; max-width: 620px; margin: 24px auto; padding: 0 16px; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 4px 6px; border-bottom: 1px solid #8884; }
+    input[type=text] { font: 13px ui-monospace, monospace; padding: 4px 6px; width: 260px; }
+    button, select { font: inherit; }
+    small { color: #6e7781; }
+  </style>
+</head>
+<body>
+  <h1>Dark Mode</h1>
+  <p><small>Auto darkens sites that are light and leaves sites that are already dark alone. A rule for <code>example.com</code> also covers its subdomains.</small></p>
+  <form id="add">
+    <input type="text" id="new-host" placeholder="example.com" spellcheck="false" required>
+    <select id="new-mode"><option value="never">Never darken</option><option value="always">Always darken</option></select>
+    <button type="submit">Add</button>
+  </form>
+  <table><tbody id="rules"></tbody></table>
+  <p id="empty"><small>No exceptions yet. Add them here or from the toolbar button on any site.</small></p>
+  <script src="rules.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

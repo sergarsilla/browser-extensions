@@ -1,0 +1,24 @@
+/* Inert unless dark.js sets data-dark-mode on <html>. The page is inverted
+   once on the root (GPU filter, no per-element restyling) and media are
+   inverted back, so photos and videos keep their real colours. */
+
+html[data-dark-mode] {
+  filter: invert(1) hue-rotate(180deg) contrast(0.9) !important;
+  background: #fff !important;
+}
+
+html[data-dark-mode] :is(img, picture, video, canvas, iframe, embed, object, svg image, [data-dark-mode-media]),
+html[data-dark-mode] :is(img, picture, video, canvas, iframe, embed, object) :is(img, video, canvas) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Media nested in re-inverted media would be flipped twice. */
+html[data-dark-mode] :is(picture, [data-dark-mode-media]) :is(img, video, canvas, [data-dark-mode-media]) {
+  filter: none !important;
+}
+
+/* Full-screen video must not inherit the page filter. */
+html[data-dark-mode] :fullscreen,
+html[data-dark-mode] :fullscreen :is(video, img, canvas) {
+  filter: none !important;
+}

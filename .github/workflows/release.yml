@@ -45,6 +45,7 @@ jobs:
         run: python3 tools/release.py publish
 
       - name: Commit data and updates.json
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

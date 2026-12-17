@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YouTube Tweaks",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Original titles, thumbnails and audio instead of YouTube's translations, preferred subtitle languages, channels open on Videos, dark theme and less clutter. Runs only on youtube.com.",
   "icons": {
     "16": "icons/icon-16.png",

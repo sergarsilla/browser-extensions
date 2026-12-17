@@ -17,12 +17,25 @@
   const titleCache = new Map(JSON.parse(sessionStorage.getItem('ytt-titles') ?? '[]'));
   const pending = new Map();
   let settings = { ...YTT_DEFAULTS };
+  // YouTube may re-render what we change; never fight it more than this many
+  // times per element and value, so a disagreement cannot become a hot loop.
+  const MAX_REWRITES = 2;
+  const rewrites = new WeakMap();
+  function mayRewrite(element, key) {
+    const entry = rewrites.get(element);
+    if (entry?.key !== key) {
+      rewrites.set(element, { key, count: 1 });
+      return true;
+    }
+    entry.count += 1;
+    return entry.count <= MAX_REWRITES;
+  }
 
   function applySwitches() {
     const flags = ['forceDark', 'hideAmbient', 'hidePlayerSizeButtons', 'hideShorts', 'hideChips', 'originalAudio', 'channelVideos'];
     for (const flag of flags) root.toggleAttribute(`data-ytt-${flag.toLowerCase()}`, Boolean(settings[flag]));
     root.dataset.yttSubtitles = settings.subtitleLanguages;
-    if (settings.forceDark && !root.hasAttribute('dark')) root.setAttribute('dark', '');
+    if (settings.forceDark && !root.hasAttribute('dark') && mayRewrite(root, 'dark')) root.setAttribute('dark', '');
   }
 
   // ---------- original titles ----------
@@ -59,7 +72,7 @@
     const title = await originalTitle(id);
     if (!title || element.dataset.yttFor !== id) return; // element recycled meanwhile
     const target = element.querySelector('span') ?? element;
-    if (target.textContent.trim() !== title) target.textContent = title;
+    if (target.textContent.trim() !== title && mayRewrite(element, title)) target.textContent = title;
     element.title = title;
     if (element.matches('ytd-watch-metadata h1 yt-formatted-string')) document.title = `${title} - YouTube`;
   }
@@ -67,7 +80,7 @@
   // ---------- original thumbnails ----------
   function fixThumbnail(img) {
     const match = CUSTOM_THUMB.exec(img.src);
-    if (match) img.src = `https://i.ytimg.com/vi${match[1] ?? ''}/${match[2]}/${match[3]}.${match[4]}`;
+    if (match && mayRewrite(img, match[2])) img.src = `https://i.ytimg.com/vi${match[1] ?? ''}/${match[2]}/${match[3]}.${match[4]}`;
   }
 
   // ---------- channel opens on Videos ----------
@@ -100,19 +113,43 @@
     }
   }
 
+  // Mutations are only collected here and handled in one batch per 250 ms,
+  // so YouTube's constant DOM churn costs a Set insertion, nothing more.
+  const queued = new Set();
+  let flushTimer = 0;
+  function flush() {
+    flushTimer = 0;
+    const nodes = [...queued];
+    queued.clear();
+    for (const node of nodes) {
+      if (!node.isConnected) continue;
+      if (node.tagName === 'IMG') {
+        if (settings.originalThumbnails) fixThumbnail(node);
+        continue;
+      }
+      const title = settings.originalTitles && node.closest?.(TITLE_SELECTORS);
+      if (title) {
+        delete title.dataset.yttFor; // YouTube re-rendered the text: re-apply (bounded by mayRewrite)
+        fixTitle(title);
+      }
+      scan(node);
+    }
+  }
+  function enqueue(node) {
+    if (!(node instanceof Element)) return;
+    queued.add(node);
+    flushTimer ||= setTimeout(flush, 250);
+  }
+
   const observer = new MutationObserver((mutations) => {
     for (const m of mutations) {
       if (m.type === 'attributes') {
-        if (m.attributeName === 'src' && settings.originalThumbnails) fixThumbnail(m.target);
-        else if (m.attributeName === 'href' && settings.originalTitles) scan(m.target.closest('ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, yt-lockup-view-model, .ytLockupViewModelHost') ?? m.target);
-        else if (m.attributeName === 'dark' && settings.forceDark && !root.hasAttribute('dark')) root.setAttribute('dark', '');
+        enqueue(m.attributeName === 'href'
+          ? m.target.closest('ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, yt-lockup-view-model, .ytLockupViewModelHost') ?? m.target
+          : m.target);
       } else {
-        for (const node of m.addedNodes) scan(node);
-        if (settings.originalTitles && m.target instanceof Element && m.target.closest(TITLE_SELECTORS)) {
-          const title = m.target.closest(TITLE_SELECTORS);
-          delete title.dataset.yttFor; // YouTube re-rendered the text: re-apply
-          fixTitle(title);
-        }
+        for (const node of m.addedNodes) enqueue(node);
+        if (m.target instanceof Element && m.target.closest(TITLE_SELECTORS)) enqueue(m.target);
       }
     }
   });
@@ -121,9 +158,10 @@
     const stored = await api.storage.local.get('settings');
     settings = { ...YTT_DEFAULTS, ...stored.settings };
     applySwitches();
-    observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'href', 'dark'] });
+    observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'href'] });
     scan(document.body ?? root);
     document.addEventListener('yt-navigate-finish', () => {
+      applySwitches();
       openVideosTab();
       scan(document.body);
     });

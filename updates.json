@@ -1,5 +1,13 @@
 {
   "addons": {
+    "{5075c2ef-93a0-4148-83c9-7c14468cecfb}": {
+      "updates": [
+        {
+          "version": "1.0.0",
+          "update_link": "https://github.com/sergarsilla/browser-extensions/releases/download/dark-mode-v1.0.0/dark-mode-1.0.0.xpi"
+        }
+      ]
+    },
     "{05838981-4727-425b-8e53-f562d9457846}": {
       "updates": [
         {
@@ -61,14 +69,6 @@
         {
           "version": "1.0.2",
           "update_link": "https://github.com/sergarsilla/browser-extensions/releases/download/youtube-tweaks-v1.0.2/youtube-tweaks-1.0.2.xpi"
-        }
-      ]
-    },
-    "{5075c2ef-93a0-4148-83c9-7c14468cecfb}": {
-      "updates": [
-        {
-          "version": "1.0.0",
-          "update_link": "https://github.com/sergarsilla/browser-extensions/releases/download/dark-mode-v1.0.0/dark-mode-1.0.0.xpi"
         }
       ]
     }
